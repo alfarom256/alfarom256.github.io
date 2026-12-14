@@ -1,29 +1,17 @@
 {{ define "main" }}
-  <section class="term">
-    <div class="term-bar">
-      <span class="term-dots"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></span>
-      <span class="term-title"><b>mike@malicious.dev</b>: ~/{{ .Section | default "posts" }}</span>
-    </div>
-    <div class="term-body">
-      <p class="cmd"><span class="usr">mike@malicious.dev</span>:<span class="pth">~/{{ .Section | default "posts" }}</span>$ ls -la</p>
-      {{ $pages := .Paginator.Pages }}
-      {{ if .IsHome }}{{ $pages = .Site.RegularPages.ByDate.Reverse }}{{ end }}
-      <ul class="toc mono">
-        {{ range $pages }}
-          <li class="toc-line">
-            <div class="toc-top">
-              <span class="toc-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></span>
-              <span class="dots"></span>
-            </div>
-            <div class="toc-bottom">
-              {{ .Date.Format "2006-01-02" }} - {{ .ReadingTime }} min
-            </div>
-          </li>
-        {{ end }}
-      </ul>
-      {{ if not .IsHome }}{{ template "_internal/pagination.html" . }}{{ end }}
-    </div>
+  <section class="screen">
+    <p class="cmd">&gt; LIST /{{ upper (.Section | default "posts") }}</p>
+    {{ $pages := .Paginator.Pages }}
+    <ul class="toc">
+      {{ range $pages }}
+        <li class="toc-line">
+          <a class="menu-item" href="{{ .RelPermalink }}">
+            <span class="toc-title">{{ .Title }}</span>
+            <span class="toc-bottom">{{ .Date.Format "2006-01-02" }} &middot; {{ .ReadingTime }} MIN</span>
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+    {{ template "_internal/pagination.html" . }}
   </section>
-
-  {{ if .IsHome }}{{ partial "about.html" . }}{{ end }}
 {{ end }}

@@ -1,8 +1,9 @@
 <header class="site">
-  {{ if not .IsHome }}
-  <nav class="topnav"><a class="homebtn" href="{{ "/" | relURL }}" title="Home">cd ~</a></nav>
-  {{ end }}
-  <div class="prompt">{{ with .Site.Params.prompt }}{{ . }}{{ else }}user@retro:~${{ end }}</div>
+  <p class="banner">MALICIOUS.DEV RESEARCH NETWORK &middot; TERMINAL NODE 0x01</p>
   <h1>{{ .Site.Title }}</h1>
-  {{ with .Site.Params.subtitle }}<p class="post-meta">{{ . }}</p>{{ end }}
+  {{ with .Site.Params.subtitle }}<p class="banner dim">{{ . }}</p>{{ end }}
+  <div class="rule" aria-hidden="true"></div>
+  {{ if not .IsHome }}
+  <nav class="topnav"><a class="menu-item" href="{{ "/" | relURL }}">[ &lt; RETURN ]</a></nav>
+  {{ end }}
 </header>
